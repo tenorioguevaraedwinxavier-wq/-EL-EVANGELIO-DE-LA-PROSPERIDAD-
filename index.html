@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>El evangelio de la prosperidad · Estudio bíblico</title>
+    <!-- Fuente moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fde9e0 0%, #fce1d4 40%, #fdd9c5 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            line-height: 1.6;
+            color: #1c1428;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background: rgba(255, 248, 242, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            padding: 2.5rem 2.2rem;
+            box-shadow: 0 30px 50px -18px rgba(150, 60, 30, 0.25),
+                        0 0 0 1px rgba(255, 215, 175, 0.5);
+            transition: all 0.2s;
+        }
+
+        /* encabezado con energía */
+        .header {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px dashed #f5b48b;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.5rem 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .icon-title {
+            font-size: 2.4rem;
+            line-height: 1;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #2f1d3a;
+            background: linear-gradient(145deg, #b45f3a, #8f3f2a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .header h1 small {
+            font-weight: 500;
+            font-size: 1.1rem;
+            background: none;
+            -webkit-text-fill-color: #5a3e4a;
+            color: #5a3e4a;
+        }
+
+        .verse-warning {
+            background: #ffdcc9;
+            border-radius: 60px;
+            padding: 0.5rem 1.8rem;
+            display: inline-block;
+            font-weight: 600;
+            color: #641f1a;
+            border-left: 5px solid #d46a4a;
+            margin: 0.6rem 0 0.2rem 0;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 8px rgba(200, 80, 40, 0.15);
+        }
+
+        .verse-warning i {
+            font-style: normal;
+            background: #b34a2e;
+            color: #fff;
+            padding: 0.1rem 0.7rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-right: 0.3rem;
+        }
+
+        .intro-text {
+            background: linear-gradient(120deg, #fbe6d9, #f7d9c8);
+            padding: 1.4rem 1.8rem;
+            border-radius: 30px;
+            margin: 1.8rem 0 2.2rem 0;
+            border-left: 6px solid #cc6e4a;
+            color: #2d1e28;
+            font-weight: 500;
+            font-size: 1.05rem;
+            box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.6);
+        }
+
+        .intro-text strong {
+            color: #842f1a;
+        }
+
+        /* secciones */
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-number {
+            display: inline-block;
+            background: #c25c3a;
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            letter-spacing: 0.4px;
+            margin-bottom: 0.3rem;
+            box-shadow: 0 3px 0 #7e3822;
+        }
+
+        .section h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #2a1833;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .section h2 .emoji-big {
+            font-size: 1.8rem;
+        }
+
+        .verse-card {
+            background: #fef6ef;
+            border-radius: 24px;
+            padding: 1.2rem 1.8rem;
+            margin: 0.8rem 0 1.2rem 0;
+            border-left: 6px solid #e28b64;
+            box-shadow: 0 4px 12px rgba(180, 80, 40, 0.08);
+            font-style: italic;
+            color: #2b1d2a;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .verse-card .citation {
+            display: block;
+            margin-top: 0.5rem;
+            font-style: normal;
+            font-weight: 700;
+            color: #b15330;
+            font-size: 0.95rem;
+        }
+
+        .section p {
+            margin-top: 0.5rem;
+            color: #2b1f2c;
+        }
+
+        .section ul {
+            list-style: none;
+            margin-top: 0.8rem;
+        }
+
+        .section ul li {
+            background: #faeadd;
+            padding: 0.5rem 1rem 0.5rem 2.2rem;
+            border-radius: 30px;
+            margin-bottom: 0.5rem;
+            position: relative;
+            font-weight: 500;
+            color: #221b28;
+            box-shadow: 0 1px 4px rgba(200, 120, 80, 0.1);
+        }
+
+        .section ul li::before {
+            content: "✦";
+            position: absolute;
+            left: 0.8rem;
+            color: #c95f3a;
+            font-size: 1.2rem;
+        }
+
+        .highlight-box {
+            background: #feeadc;
+            border-radius: 30px;
+            padding: 1.5rem 2rem;
+            margin: 1.8rem 0 1rem 0;
+            border: 2px solid #f7c8b0;
+            box-shadow: 0 6px 0 #dba78a;
+        }
+
+        .highlight-box h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #361f2b;
+            margin-bottom: 0.6rem;
+        }
+
+        .highlight-box ul {
+            list-style: none;
+        }
+
+        .highlight-box ul li {
+            background: rgba(255, 242, 232, 0.7);
+            padding: 0.5rem 1rem 0.5rem 2.2rem;
+            border-radius: 40px;
+            margin-bottom: 0.5rem;
+            position: relative;
+            font-weight: 500;
+            border: 1px solid #efcbb6;
+        }
+
+        .highlight-box ul li::before {
+            content: "✔️";
+            position: absolute;
+            left: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .reflexion {
+            background: linear-gradient(135deg, #f8e1d2, #f5d4c0);
+            border-radius: 30px;
+            padding: 1.8rem 2rem;
+            margin-top: 2.2rem;
+            border: 2px solid #eabc9e;
+            box-shadow: 0 8px 0 #cb957b;
+        }
+
+        .reflexion h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #301d28;
+            margin-bottom: 0.8rem;
+        }
+
+        .reflexion p {
+            margin-bottom: 1rem;
+        }
+
+        .reflexion .versiculo-final {
+            background: #fff1e6;
+            border-radius: 40px;
+            padding: 0.8rem 1.8rem;
+            display: inline-block;
+            font-style: italic;
+            font-weight: 600;
+            color: #6a3a28;
+            border-left: 6px solid #b85f3a;
+            margin-top: 0.5rem;
+        }
+
+        .footer-pastor {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 3px dashed #edb397;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem 1rem;
+        }
+
+        .footer-pastor .name {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #2d1a28;
+            background: #fddfce;
+            padding: 0.2rem 1.5rem;
+            border-radius: 60px;
+        }
+
+        .footer-pastor .role {
+            background: #b15330;
+            color: white;
+            padding: 0.3rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 1.5rem 1.2rem;
+                border-radius: 32px;
+            }
+            .header h1 {
+                font-size: 1.7rem;
+            }
+            .section h2 {
+                font-size: 1.4rem;
+            }
+            .verse-card {
+                padding: 0.9rem 1.2rem;
+            }
+            .highlight-box {
+                padding: 1.2rem 1.2rem;
+            }
+            .reflexion {
+                padding: 1.2rem 1.2rem;
+            }
+            .icon-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- HEADER con colores vivos -->
+    <div class="header">
+        <div class="header-top">
+            <span class="icon-title">💰✝️</span>
+            <h1>EL EVANGELIO DE LA PROSPERIDAD <small>🤔</small></h1>
+        </div>
+        <div style="font-size: 1.1rem; font-weight: 600; color: #4a2a32; margin-top: -0.2rem;">
+            ¿Qué enseña realmente la Biblia?
+        </div>
+        <div class="verse-warning">
+            <i>📖</i> “Amados, no creáis a todo espíritu, sino probad los espíritus si son de Dios.” <strong style="color:#5c1f14;">1 Juan 4:1</strong>
+        </div>
+    </div>
+
+    <!-- párrafo intro -->
+    <div class="intro-text">
+        En los últimos años ha surgido un mensaje conocido como <strong>“el evangelio de la prosperidad”</strong>, el cual afirma que la voluntad de Dios es que todos los creyentes sean ricos, siempre saludables y exitosos económicamente, y que la fe, las declaraciones o las ofrendas garantizan esas bendiciones. <br />
+        Pero la pregunta no es qué suena atractivo, sino <strong>¿qué enseña realmente la Palabra de Dios?</strong>
+    </div>
+
+    <!-- 1. ¿Qué es el evangelio de la prosperidad? -->
+    <div class="section">
+        <div class="section-number">📖</div>
+        <h2><span class="emoji-big">💬</span> ¿Qué es el evangelio de la prosperidad?</h2>
+        <p>Es una enseñanza que presenta a Dios principalmente como el medio para obtener riquezas, salud o éxito personal, haciendo que las bendiciones materiales se conviertan en el centro del evangelio.</p>
+        <p style="background: #fadccc; border-radius: 30px; padding: 0.6rem 1.4rem; margin-top: 0.8rem; font-weight: 600; color: #481f26;">
+            Sin embargo, el centro del evangelio no es la prosperidad; el centro es <strong>Jesucristo</strong>.
+        </p>
+        <div class="verse-card">
+            “Porque no me propuse saber entre vosotros cosa alguna sino a Jesucristo, y a éste crucificado.”
+            <span class="citation">📖 1 Corintios 2:2</span>
+        </div>
+    </div>
+
+    <!-- ✝️ ¿Qué enseña realmente el evangelio? (puntos 1-5) -->
+    <div class="section" style="margin-top: 0.5rem;">
+        <div class="section-number">✝️</div>
+        <h2 style="font-size: 1.8rem;">¿Qué enseña realmente el evangelio?</h2>
+
+        <!-- 1 -->
+        <div style="margin-top: 1.2rem;">
+            <h3 style="display: flex; gap: 0.4rem; align-items: center; font-size: 1.3rem; color: #3f1f28;">❤️ 1. El mayor tesoro es Cristo.</h3>
+            <p>El evangelio anuncia que los pecadores pueden ser reconciliados con Dios mediante la muerte y resurrección de Jesucristo.</p>
+            <div class="verse-card">
+                “Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito...”
+                <span class="citation">📖 Juan 3:16</span>
+            </div>
+            <p style="background: #f7dccc; border-radius: 40px; padding: 0.4rem 1.4rem; display: inline-block; font-weight: 500;">La mayor riqueza del creyente no está en su cuenta bancaria, sino en pertenecer a Cristo.</p>
+        </div>
+
+        <!-- 2 -->
+        <div style="margin-top: 1.8rem;">
+            <h3 style="display: flex; gap: 0.4rem; align-items: center; font-size: 1.3rem; color: #3f1f28;">💰 2. Dios puede bendecir materialmente, pero nunca lo promete a todos.</h3>
+            <p>La Biblia muestra creyentes ricos y creyentes pobres que igualmente agradaron a Dios.</p>
+            <ul>
+                <li>Abraham fue rico.</li>
+                <li>Job recuperó sus bienes.</li>
+                <li>Pero también: Los apóstoles sufrieron necesidad. Pablo conoció abundancia y escasez. Muchas iglesias eran pobres, pero ricas en fe.</li>
+            </ul>
+            <div class="verse-card">
+                “He aprendido a contentarme cualquiera que sea mi situación.”
+                <span class="citation">📖 Filipenses 4:11-13</span>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div style="margin-top: 1.8rem;">
+            <h3 style="display: flex; gap: 0.4rem; align-items: center; font-size: 1.3rem; color: #3f1f28;">✝️ 3. Seguir a Cristo implica tomar la cruz.</h3>
+            <p>Jesús nunca prometió una vida sin sufrimiento.</p>
+            <div class="verse-card">
+                “Si alguno quiere venir en pos de mí, niéguese a sí mismo, tome su cruz cada día y sígame.”
+                <span class="citation">📖 Lucas 9:23</span>
+            </div>
+            <p>El verdadero discípulo busca obedecer a Cristo antes que obtener comodidad.</p>
+        </div>
+
+        <!-- 4 -->
+        <div style="margin-top: 1.8rem;">
+            <h3 style="display: flex; gap: 0.4rem; align-items: center; font-size: 1.3rem; color: #3f1f28;">👑 4. La verdadera prosperidad es espiritual.</h3>
+            <p>La mayor bendición es conocer a Dios, crecer en santidad y recibir la vida eterna.</p>
+            <div class="verse-card">
+                “Bendito sea el Dios... que nos bendijo con toda bendición espiritual en los lugares celestiales en Cristo.”
+                <span class="citation">📖 Efesios 1:3</span>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div style="margin-top: 1.8rem;">
+            <h3 style="display: flex; gap: 0.4rem; align-items: center; font-size: 1.3rem; color: #3f1f28;">⚠️ 5. El amor al dinero es un gran peligro.</h3>
+            <p>La Biblia nunca dice que el dinero sea malo, pero sí advierte contra convertirlo en un ídolo.</p>
+            <div class="verse-card">
+                “Porque raíz de todos los males es el amor al dinero.”
+                <span class="citation">📖 1 Timoteo 6:10</span>
+            </div>
+            <p>Cuando las riquezas ocupan el lugar de Cristo, el corazón comienza a alejarse de Dios.</p>
+        </div>
+    </div>
+
+    <!-- 🌿 ¿Cómo reconocer el verdadero evangelio? -->
+    <div class="highlight-box">
+        <h3>🌿 ¿Cómo reconocer el verdadero evangelio?</h3>
+        <ul>
+            <li>✅ Cristo es el centro, no el éxito personal.</li>
+            <li>✅ La cruz ocupa el lugar principal, no la comodidad.</li>
+            <li>✅ Se predica el arrepentimiento y la fe, no fórmulas para hacerse rico.</li>
+            <li>✅ Se llama a la santidad, no a la codicia.</li>
+            <li>✅ Se promete la vida eterna, no una vida libre de dificultades.</li>
+        </ul>
+    </div>
+
+    <!-- frase destacada -->
+    <div style="background: #f8c9b0; border-radius: 60px; padding: 0.9rem 2rem; margin: 1.8rem 0; text-align: center; font-weight: 700; font-size: 1.2rem; color: #2e1926; border: 2px solid #e19878;">
+        ✨ La mayor prosperidad es conocer a Cristo y parecerse a Él.
+    </div>
+    <p style="font-weight: 500; background: #fee8db; border-radius: 30px; padding: 0.8rem 1.6rem; margin-top: -0.5rem;">
+        Dios puede bendecir con bienes materiales, pero nunca deben reemplazar al Dador. <br />
+        Un corazón satisfecho en Cristo posee una riqueza que el mundo jamás podrá ofrecer.
+    </p>
+
+    <!-- Reflexión -->
+    <div class="reflexion">
+        <h3>🙏 Reflexión</h3>
+        <p>Dios es un Padre bueno y muchas veces provee abundantemente para Sus hijos. Sin embargo, Su mayor regalo no es el dinero, sino Jesucristo. El evangelio no promete ausencia de pruebas, sino la presencia constante de Dios en medio de ellas. La esperanza del creyente no está en acumular tesoros en esta tierra, sino en el Reino eterno que Cristo ha preparado para los que le aman.</p>
+        <p>Que nuestro deseo no sea usar a Dios para obtener riquezas, sino amar a Dios por quien Él es. Cuando Cristo es nuestro mayor tesoro, aprendemos a vivir con gratitud tanto en la abundancia como en la necesidad, sabiendo que nada puede separarnos de Su amor.</p>
+        <div class="versiculo-final">
+            “Buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.” <br />
+            <span style="font-weight: 400; font-style: normal;">📖 Mateo 6:33</span>
+        </div>
+    </div>
+
+    <!-- Footer pastor -->
+    <div class="footer-pastor">
+        <span class="name">✍🏿👨🏿‍✈️ Pastor Romel Tenorio M.</span>
+        <span class="role">🫶🏿 Líder del Ministerio Cristiano Internacional Policías 🚔 de Jesucristo Rey 👑</span>
+    </div>
+
+</div>
+</body>
+</html>
